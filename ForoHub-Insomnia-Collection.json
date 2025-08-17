@@ -1,0 +1,283 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2025-08-17T15:00:00.000Z",
+  "__export_source": "insomnia.desktop.app:v2023.5.8",
+  "resources": [
+    {
+      "_id": "req_auth_registro",
+      "parentId": "fld_auth",
+      "modified": 1692277200000,
+      "created": 1692277200000,
+      "url": "{{ _.base_url }}/auth/registro",
+      "name": "Registro Usuario",
+      "description": "Registra un nuevo usuario en el sistema",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nombre\": \"Juan Pérez\",\n  \"email\": \"juan@email.com\",\n  \"contrasena\": \"123456\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1692277200000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_auth_login",
+      "parentId": "fld_auth",
+      "modified": 1692277200000,
+      "created": 1692277200000,
+      "url": "{{ _.base_url }}/auth/login",
+      "name": "Login Usuario",
+      "description": "Inicia sesión y obtiene token JWT",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"email\": \"juan@email.com\",\n  \"contrasena\": \"123456\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1692277100000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_temas_listar",
+      "parentId": "fld_temas",
+      "modified": 1692277200000,
+      "created": 1692277200000,
+      "url": "{{ _.base_url }}/temas",
+      "name": "Listar Temas",
+      "description": "Lista todos los temas (público, paginado)",
+      "method": "GET",
+      "body": {},
+      "parameters": [
+        {
+          "name": "page",
+          "value": "0",
+          "description": "Número de página (opcional)"
+        },
+        {
+          "name": "size",
+          "value": "10",
+          "description": "Tamaño de página (opcional)"
+        }
+      ],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -1692277000000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_tema_obtener",
+      "parentId": "fld_temas",
+      "modified": 1692277200000,
+      "created": 1692277200000,
+      "url": "{{ _.base_url }}/temas/1",
+      "name": "Obtener Tema por ID",
+      "description": "Obtiene un tema específico por su ID",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -1692276900000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_tema_crear",
+      "parentId": "fld_temas",
+      "modified": 1692277200000,
+      "created": 1692277200000,
+      "url": "{{ _.base_url }}/temas",
+      "name": "Crear Tema",
+      "description": "Crea un nuevo tema (requiere autenticación)",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"Problema con Spring Security\",\n  \"mensaje\": \"Tengo una duda sobre la configuración de JWT en Spring Security. ¿Alguien me puede ayudar?\",\n  \"curso\": \"Spring Framework\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.jwt_token }}",
+          "description": "Token JWT obtenido del login"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1692276800000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_tema_actualizar",
+      "parentId": "fld_temas",
+      "modified": 1692277200000,
+      "created": 1692277200000,
+      "url": "{{ _.base_url }}/temas/1",
+      "name": "Actualizar Tema",
+      "description": "Actualiza un tema existente (solo propietario)",
+      "method": "PUT",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"Problema con Spring Security - RESUELTO\",\n  \"mensaje\": \"Ya resolví mi duda sobre JWT. Gracias a todos por la ayuda.\",\n  \"curso\": \"Spring Framework\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.jwt_token }}",
+          "description": "Token JWT obtenido del login"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1692276700000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_tema_eliminar",
+      "parentId": "fld_temas",
+      "modified": 1692277200000,
+      "created": 1692277200000,
+      "url": "{{ _.base_url }}/temas/1",
+      "name": "Eliminar Tema",
+      "description": "Elimina un tema (solo propietario)",
+      "method": "DELETE",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.jwt_token }}",
+          "description": "Token JWT obtenido del login"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1692276600000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "fld_auth",
+      "parentId": "wrk_forohub",
+      "modified": 1692277200000,
+      "created": 1692277200000,
+      "name": "Autenticación",
+      "description": "Endpoints de registro y login",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": -1692277200000,
+      "_type": "request_group"
+    },
+    {
+      "_id": "fld_temas",
+      "parentId": "wrk_forohub",
+      "modified": 1692277200000,
+      "created": 1692277200000,
+      "name": "Temas",
+      "description": "CRUD de temas del foro",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": -1692277100000,
+      "_type": "request_group"
+    },
+    {
+      "_id": "wrk_forohub",
+      "parentId": null,
+      "modified": 1692277200000,
+      "created": 1692277200000,
+      "name": "ForoHub API",
+      "description": "API REST para foro de discusión",
+      "scope": "collection",
+      "_type": "workspace"
+    },
+    {
+      "_id": "env_base",
+      "parentId": "wrk_forohub",
+      "modified": 1692277200000,
+      "created": 1692277200000,
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://localhost:8080",
+        "jwt_token": ""
+      },
+      "dataPropertyOrder": {
+        "&": [
+          "base_url",
+          "jwt_token"
+        ]
+      },
+      "color": null,
+      "isPrivate": false,
+      "metaSortKey": 1692277200000,
+      "_type": "environment"
+    }
+  ]
+}
